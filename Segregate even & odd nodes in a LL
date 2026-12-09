@@ -1,0 +1,106 @@
+
+package com.basics;
+
+import java.util.Scanner;
+
+class Node {
+
+    int data;
+    Node next;
+
+    public Node(int data) {
+        this.data = data;
+    }
+}
+
+class Main {
+
+    public static void printLL(Node head) {
+
+        Node curr = head;
+
+        while (curr != null) {
+            System.out.print(curr.data + " ");
+            curr = curr.next;
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        Node head = null;
+        Node tail = null;
+
+        // Creating linked list
+        while (n-- > 0) {
+
+            int val = sc.nextInt();
+
+            Node node = new Node(val);
+
+            if (head == null) {
+                head = node;
+                tail = node;
+            }
+            else {
+                tail.next = node;
+                tail = node;
+            }
+        }
+
+        Node evenHead = null;
+        Node evenTail = null;
+
+        Node oddHead = null;
+        Node oddTail = null;
+
+        Node curr = head;
+
+        // Separating even and odd nodes
+        while (curr != null) {
+
+            Node temp = curr;
+            curr = curr.next;
+            temp.next = null;
+
+            if (temp.data % 2 == 0) {
+
+                if (evenHead == null) {
+                    evenHead = temp;
+                    evenTail = temp;
+                }
+                else {
+                    evenTail.next = temp;
+                    evenTail = evenTail.next;
+                }
+            }
+            else {
+
+                if (oddHead == null) {
+                    oddHead = temp;
+                    oddTail = temp;
+                }
+                else {
+                    oddTail.next = temp;
+                    oddTail = oddTail.next;
+                }
+            }
+        }
+
+        // Connecting even list with odd list
+        if (evenTail != null) {
+            evenTail.next = oddHead;
+        }
+
+        // Printing the final linked list
+        if (evenHead != null) {
+            printLL(evenHead);
+        }
+        else {
+            printLL(oddHead);
+        }
+    }
+}
