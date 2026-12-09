@@ -1,0 +1,94 @@
+
+package com.basics;
+
+import java.util.Scanner;
+
+class Node {
+
+    int data;
+    Node next;
+
+    public Node(int data) {
+        this.data = data;
+    }
+}
+
+class Main {
+
+    public static void printLL(Node head) {
+
+        Node curr = head;
+
+        while (curr != null) {
+            System.out.print(curr.data + " ");
+            curr = curr.next;
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int size = n;
+
+        Node head = null;
+        Node tail = null;
+
+        // Creating linked list
+        while (n-- > 0) {
+
+            int val = sc.nextInt();
+
+            Node node = new Node(val);
+
+            if (head == null) {
+                head = node;
+                tail = node;
+            }
+            else {
+                tail.next = node;
+                tail = node;
+            }
+        }
+
+        // 0-based index
+        int ind = sc.nextInt();
+
+        // Create loop only if index is valid
+        if (ind >= 0 && ind < size) {
+
+            Node curr = head;
+
+            for (int i = 0; i <= ind; i++) {
+                curr = curr.next;
+            }
+
+            tail.next = curr;
+        }
+
+        // Floyd's Cycle Detection Algorithm
+        Node slow = head;
+        Node fast = head;
+
+        boolean loopExist = false;
+
+        while (fast != null && fast.next != null) {
+
+            slow = slow.next;
+            fast = fast.next.next;
+
+            if (slow == fast) {
+                loopExist = true;
+                break;
+            }
+        }
+
+        if (loopExist) {
+            System.out.println("Loop Detected");
+        }
+        else {
+            System.out.println("No Loop");
+        }
+    }
+}
